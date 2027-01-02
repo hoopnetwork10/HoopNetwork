@@ -398,12 +398,46 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 .lockcat.unl .lk::after{-webkit-filter:none;filter:none}
 .lockcat.unl .lk:before{background:linear-gradient(180deg,transparent 55%,rgba(8,11,20,.35))}
 .lockcat.unl .lk .lock,.lockcat.unl .lk .tag{display:none}
+
+/* about page */
+#apg .ab{max-width:1040px;margin:0 auto;padding:56px 5vw 90px}
+#apg .abh{padding:34px 0 10px}
+#apg .abk{display:inline-block;font:800 .72rem Inter,sans-serif;letter-spacing:.22em;color:var(--sky);border:1px solid rgba(110,168,254,.5);background:rgba(110,168,254,.1);border-radius:99px;padding:6px 12px;text-transform:uppercase}
+#apg h1{font:400 clamp(2.6rem,8vw,5.2rem)/1.02 Anton,Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase;margin:18px 0 16px}
+#apg h1 em{font-style:normal;color:var(--sky)}
+#apg .lead{color:#dfe5f3;font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.6;max-width:42em;margin:0}
+#apg h2{font:400 clamp(1.8rem,4.4vw,2.6rem)/1.1 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0 0 18px}
+#apg .abs{margin-top:64px}
+#apg .abt{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 28px;padding:0;list-style:none;counter-reset:s}
+#apg .abt li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 24px;counter-increment:s}
+#apg .abt li:before{content:"0" counter(s);display:block;font:400 1.6rem Anton,Impact,sans-serif;color:#e0b04a;margin-bottom:10px;letter-spacing:.04em}
+#apg .abt b{display:block;font:400 1.35rem Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin-bottom:6px}
+#apg .abt span{color:var(--mute);line-height:1.5;font-size:.98rem}
+#apg .abp{color:#c7cedd;font-size:1.08rem;line-height:1.75;max-width:44em;margin:0 0 18px}
+#apg .abp b{color:#fff}
+#apg .abq{margin:30px 0 0;padding:24px 28px;border-left:4px solid #e0b04a;background:linear-gradient(90deg,rgba(224,176,74,.1),transparent);border-radius:0 14px 14px 0;font:400 clamp(1.3rem,3vw,1.8rem)/1.35 Anton,Impact,sans-serif;letter-spacing:.02em;color:#fff}
+#apg .abg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#apg .abc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+#apg .abc h3{font:400 1.5rem Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0 0 10px;color:var(--sky)}
+#apg .abc p{color:var(--mute);line-height:1.65;margin:0}
+#apg .abw{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#apg .abw a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .15s,border-color .15s}
+#apg .abw a:hover{transform:translateY(-3px);border-color:var(--blue)}
+#apg .abw b{display:block;font:400 1.3rem Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin-bottom:8px}
+#apg .abw span{color:var(--mute);line-height:1.5;font-size:.96rem}
+#apg .abw i{display:block;margin-top:14px;font-style:normal;font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+#apg .abf{margin-top:64px;text-align:center;padding:48px 24px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 50% 0,rgba(79,120,240,.18),transparent 65%),rgba(255,255,255,.02)}
+#apg .abf h2{margin-bottom:10px}
+#apg .abf p{color:var(--mute);margin:0 auto 24px;max-width:32em;line-height:1.6}
+#apg .abf .btn{margin:6px 6px}
+#apg .abf .btn.alt{background:transparent;border:1.5px solid rgba(255,255,255,.45)}
+@media(max-width:760px){#apg .abt,#apg .abg,#apg .abw{grid-template-columns:1fr}#apg .ab{padding:40px 6vw 70px}}
 </style>
 </head>
 <body>
 <nav>
   <a class="logo" href="#top"><svg class="ball" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 4.5c3.5 3.5 3.5 11.5 0 15M19 4.5c-3.5 3.5-3.5 11.5 0 15"/></svg><span>Hoop <b>Network</b></span></a>
-  <div class="links"><a href="#top">Home</a><a href="#library">Free videos</a><a href="#team">Team access</a><a href="#sessions">Strategy sessions</a></div>
+  <div class="links"><a href="#top">Home</a><a href="#library">Free videos</a><a href="#team">Team access</a><a href="#sessions">Strategy sessions</a><a href="#/about">About</a></div>
   <a class="navlog" href="#" id="navlogin">Log in</a><a class="navcta" href="#/contact">Contact us</a>
 </nav>
 <div id="home">
@@ -466,6 +500,38 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 </section>
 </div>
 <main id="lib" hidden=""></main>
+<main id="apg" hidden=""><div class="ab">
+<a class="back" href="#top">&larr; Back home</a>
+<div class="abh"><span class="abk">About Hoop Network</span>
+<h1>Basketball, explained <em>so it sticks.</em></h1>
+<p class="lead">Hoop Network is a basketball education brand for coaches and players who want to understand the game, not just run plays. Clear breakdowns, real film, and the reasons behind every read.</p></div>
+
+<section class="abs"><h2>My story</h2>
+<ul class="abt">
+<li><b>Rec coach</b><span>Where it started. Teaching kids the game and learning how to get an idea across.</span></li>
+<li><b>AAU coach</b><span>Younger, less experienced players, and a harder job: making the details make sense.</span></li>
+<li><b>High school coach</b><span>Players who could take the detail and run with it, and a clear look at what worked.</span></li>
+</ul>
+<p class="abp">I'm Itai. I started out as a <b>rec coach</b>, moved up to coaching <b>AAU</b>, and that eventually led me to <b>high school</b> basketball.</p>
+<p class="abp">Coaching at every level showed me the same thing: <b>players and coaches need to understand how basketball really works.</b> Not just what to do, but why it works and what to read next.</p>
+<p class="abp">With my high school players I got very detailed when I taught, and they understood it. With my AAU players it was different. They were younger and less experienced, so the same detail was harder to explain and it didn't land as well.</p>
+<p class="abp">That gap is why I started Hoop Network: a better way to explain the game so it lands for coaches and players at every level.</p>
+<div class="abq">Teach the why, and the game gets easier to play.</div></section>
+
+<section class="abs"><h2>Who it's for</h2><div class="abg">
+<div class="abc"><h3>Coaches</h3><p>Breakdowns you can learn from, use with your team, and build practices around. Whether you coach rec, AAU or high school, you get the reasoning behind each concept, not only the diagram.</p></div>
+<div class="abc"><h3>Players</h3><p>Film and explanations that help you see the game faster. Learn what the defense is doing, why a play works, and how to make the right read in the moment.</p></div>
+</div></section>
+
+<section class="abs"><h2>What you'll find here</h2><div class="abw">
+<a href="#library"><b>Free video library</b><span>Free breakdowns on defense and rotations, man-to-man concepts, beating a zone and pressing.</span><i>Start watching &rarr;</i></a>
+<a href="#team"><b>Team access</b><span>Deeper sections for teams: defensive details, inbound plays, actions against man and zone, and beating presses.</span><i>See team access &rarr;</i></a>
+<a href="#sessions"><b>Strategy sessions</b><span>Work directly with us on your team's questions and game plan.</span><i>Learn more &rarr;</i></a>
+</div></section>
+
+<section class="abf"><h2>Let's get better, together.</h2><p>Start with the free library, or reach out if you have a question about your team.</p>
+<a class="btn" href="#library">Explore the free library</a><a class="btn alt" href="#/contact">Contact us</a></section>
+</div></main>
 <main id="cpg" hidden=""><div class="wrap"><a class="back" href="#top">← Back home</a>
 <h1 style="margin-top:18px">Contact</h1><p class="sub2">Questions about sessions or the video library? Send us a message.</p>
 <form id="cform" class="cform"><label for="cn">Name</label><input id="cn" required="" maxlength="80" autocomplete="name">
@@ -474,7 +540,7 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 <label for="cr">What is this about?</label><select id="cr" required><option value="">Choose one</option><option>Team access (locked videos)</option><option>Strategy session</option><option>Question about the free videos</option><option>Something else</option></select>
 <label for="cm">Message</label><textarea id="cm" rows="6" required="" maxlength="2000"></textarea>
 <button type="submit" class="btn" style="margin-top:22px">Send message</button><div class="ok" id="cstat" hidden=""></div></form></div></main>
-<footer id="sitefoot">&copy; Hoop Network<a href="#" id="privlink">Privacy Policy</a><span id="ownbar"><a href="#" id="ownlink">Log in</a></span></footer>
+<footer id="sitefoot">&copy; Hoop Network<a href="#/about">About</a><a href="#" id="privlink">Privacy Policy</a><span id="ownbar"><a href="#" id="ownlink">Log in</a></span></footer>
 <dialog id="pdlg" class="sheet psheet"><div class="sh one" style="--tc:#6ea8fe">
   <button type="button" class="sx" id="px" aria-label="Close">&times;</button>
   <div class="lh" style="text-align:left"><div class="sk">LEGAL</div><h3>Privacy Policy</h3><p class="sl" style="margin:0">Last updated October 12, 2026</p></div>
@@ -633,7 +699,7 @@ function render(){const lib=$('lib'),list=DATA.v[cur]||[],n=list.length;
  +'<div class="chips" role="navigation" aria-label="Categories">'+chips+'</div>'
  +(n?'<div class="vgrid">'+list.map(card).join('')+'</div>':empty())+'</div>';
  const src=document.querySelector('a.cat[href="#/c/'+cur+'"] .ph')||document.querySelector('[data-lock="'+(PCATS[cur]||'')+'"] .lk'),bg=lib.querySelector('.cbg');if(src&&bg)bg.style.backgroundImage=src.style.backgroundImage;}
-function route(){if(location.hash==='#/admin'){if(!owner){if(ready){location.hash='#top';}return;}cur=null;$('home').hidden=true;$('cpg').hidden=true;$('lib').hidden=false;adminPage();document.title='Manage access · Hoop Network';window.scrollTo(0,0);return;}if(location.hash.split('?')[0]==='#/contact'){const q=new URLSearchParams(location.hash.split('?')[1]||''),fr=q.get('from')||'';$('cform').dataset.from=fr;if(fr)$('cr').value='Team access (locked videos)';cur=null;$('home').hidden=true;$('lib').hidden=true;$('cpg').hidden=false;document.title='Contact · Hoop Network';window.scrollTo(0,0);return;}if(!$('cpg').hidden){$('cform').reset();$('cform').dataset.from='';$('cstat').hidden=true;}$('cpg').hidden=true;const m=location.hash.match(/^#\/c\/(\w+)/);
+function route(){$('apg').hidden=true;if(location.hash==='#/about'){cur=null;$('home').hidden=true;$('lib').hidden=true;$('cpg').hidden=true;$('apg').hidden=false;document.title='About \u00b7 Hoop Network';window.scrollTo(0,0);return;}if(location.hash==='#/admin'){if(!owner){if(ready){location.hash='#top';}return;}cur=null;$('home').hidden=true;$('cpg').hidden=true;$('lib').hidden=false;adminPage();document.title='Manage access · Hoop Network';window.scrollTo(0,0);return;}if(location.hash.split('?')[0]==='#/contact'){const q=new URLSearchParams(location.hash.split('?')[1]||''),fr=q.get('from')||'';$('cform').dataset.from=fr;if(fr)$('cr').value='Team access (locked videos)';cur=null;$('home').hidden=true;$('lib').hidden=true;$('cpg').hidden=false;document.title='Contact · Hoop Network';window.scrollTo(0,0);return;}if(!$('cpg').hidden){$('cform').reset();$('cform').dataset.from='';$('cstat').hidden=true;}$('cpg').hidden=true;const m=location.hash.match(/^#\/c\/(\w+)/);
  if(m&&ALLC[m[1]]){cur=m[1];$('home').hidden=true;$('lib').hidden=false;
   if(PCATS[cur]&&!canSee(cur)){if(ready){cur=null;location.hash='#library';return;}$('lib').innerHTML='<div class="wrap"><p style="padding:90px 0;color:var(--mute)">Loading&hellip;</p></div>';return;}
   render();document.title=ALLC[cur]+' Library · Hoop Network';window.scrollTo(0,0);}
