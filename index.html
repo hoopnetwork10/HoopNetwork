@@ -383,6 +383,17 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 .req li{display:flex;gap:10px;align-items:center;transition:color .15s}.req i{font-style:normal;width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid #3a4770;display:grid;place-items:center;font-size:.72rem;font-weight:700;color:transparent;transition:background .15s,border-color .15s}
 .req li.ok2{color:#bdf0d6}.req li.ok2 i{background:#2fae74;border-color:#2fae74;color:#fff}
 .lg .row{margin-top:22px}.lg .row .go{flex:1}
+
+.cart{margin-top:18px}.crow{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:8px;border:1px solid #222c44;border-radius:12px;background:rgba(255,255,255,.03);cursor:pointer;transition:border-color .15s,background .15s}
+.crow:hover{border-color:#3a4770}.crow.on{border-color:var(--sky);background:rgba(110,168,254,.09)}
+.crow input{width:20px;height:20px;accent-color:#4f78f0;flex:none;margin:0}
+.crow .cn{flex:1;font-weight:600;color:#fff;font-size:.95rem}.crow .cp{color:#c7cedd;font-size:.9rem}
+.crow .ca{font-size:.75rem;color:#bdf0d6;display:block;font-weight:500}
+.ctot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid #222c44;color:#c7cedd;font-size:.9rem}
+.ctot b{font:400 1.7rem Anton,Impact,sans-serif;color:#fff;letter-spacing:.02em}
+.cterms{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.85rem;color:#c7cedd;line-height:1.45;cursor:pointer}.cterms input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#4f78f0}
+.cerr{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,120,120,.1);border:1px solid rgba(255,120,120,.4);color:#ffb4b4;font-size:.88rem}.cerr[hidden]{display:none}
+#paidbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;padding:12px 20px;border-radius:999px;background:#12305a;border:1px solid var(--sky);color:#fff;font:600 .92rem Inter,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -517,9 +528,12 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
   <div class="sk">PAID ACCESS &middot; LOCKED</div><h3 id="lt">Defense concepts</h3>
   <p class="sl" id="ld"></p></div>
   <div class="lbody"><div class="sb2">What&rsquo;s inside</div><ul class="sf" id="lf"></ul>
-  <div class="lnote"><b>Paid access</b><span>This section requires a payment plan. Contact us and we&rsquo;ll share pricing and get your coaching staff and roster set up.</span></div>
-  <p class="mlog" id="lmrow">Already paid? <a href="#" id="lmember">Log in</a></p>
-  <div class="lrow"><button type="button" class="x2" id="lx2">Maybe later</button><button type="button" class="go sgo" id="lgo">Contact us for access <span>&rarr;</span></button></div></div>
+  <div class="cart"><div class="sb2">Pick your sections &middot; $15 each &middot; any 3 for $40</div><div id="cartl"></div>
+  <div class="ctot"><span id="cdeal">30 days of access</span><b id="ctot">$15</b></div>
+  <label class="cterms"><input type="checkbox" id="cterms"><span>I understand access lasts 30 days from purchase and all sales are final (no refunds).</span></label>
+  <div class="cerr" id="cerr" hidden></div></div>
+  <p class="mlog" id="lmrow">Already paid? <a href="#" id="lmember">Log in</a> &middot; Questions? <a href="#/contact" id="lcontact">Contact us</a></p>
+  <div class="lrow"><button type="button" class="x2" id="lx2">Maybe later</button><button type="button" class="go sgo" id="lgo"><span id="lgot">Buy access &middot; $15</span> <span>&rarr;</span></button></div></div>
 </div></dialog>
 <dialog id="vdlg" class="vdlg sheet"><div class="vh"><strong id="vt"></strong><button type="button" class="x" id="vx">Close</button></div><div id="vp"></div><a id="vo" target="_blank" rel="noopener">Open in a new tab ↗</a></dialog>
 <dialog id="ldlg"><form class="dlg lg" id="lform">
@@ -625,7 +639,7 @@ let SESS=null;try{SESS=JSON.parse(localStorage.getItem(TKEY)||'null');}catch(_){
 function jwtEmail(t){try{return (JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||'').toLowerCase();}catch(_){return '';}}
 function applySess(){me=SESS?jwtEmail(SESS.at)||null:null;owner=!!me&&me===OWNER_EMAIL;}
 async function refreshAll(){GR={};ownUI();await Promise.all([loadGrants(),loadVideos()]);ownUI();if(cur&&PCATS[cur]&&!canSee(cur)){cur=null;location.hash='#library';}else if(location.hash==='#/admin')route();else if(cur)render();}
-function setSess(x){SESS=x;try{x?localStorage.setItem(TKEY,JSON.stringify(x)):localStorage.removeItem(TKEY);}catch(_){}applySess();refreshAll();}
+function setSess(x){SESS=x;try{x?localStorage.setItem(TKEY,JSON.stringify(x)):localStorage.removeItem(TKEY);}catch(_){}applySess();refreshAll().then(()=>{if(x)window.dispatchEvent(new Event('hn:auth'));});}
 function ownUI(){const b=$('ownbar');b.innerHTML=owner?'<span>Owner mode · <a href="#/admin">Manage access</a> · <a href="#" id="ownout">Log out</a></span>':(me?'<span>'+esc(me)+' · <a href="#" id="ownout">Log out</a></span>':'<a href="#" id="ownlink">Log in</a>');
  const n=$('navlogin');if(n){n.textContent=me?'Log out':'Log in';n.dataset.out=me?'1':'';}
  document.querySelectorAll('[data-lock]').forEach(x=>{const k=LOCKKEY[x.dataset.lock],v=x.querySelector('.view');if(v)v.textContent=(k&&canSee(k))?'Open \u2192':'\uD83D\uDD12 Locked';});}
@@ -678,7 +692,10 @@ function openLogin(m,keep){if(!keep)$('lform').reset();$('lerr').hidden=true;$('
 $('lpw').addEventListener('input',chk);
 $('lshow').addEventListener('click',()=>{const p=$('lpw'),s=p.type==='password';p.type=s?'text':'password';$('lshow').textContent=s?'Hide':'Show';});
 $('npw').addEventListener('input',()=>reqUI($('npw'),$('npreq')));
-window.HN={me:()=>me,login:()=>openLogin('in'),open:n=>{const k=LOCKKEY[n];if(k&&canSee(k)){location.hash='#/c/'+k;return true;}return false;}};
+async function buy(cats){const t=await tok();if(!t)throw new Error('Please log in again.');
+ const r=await fetch(SB_URL.replace('/rest/v1/','/functions/v1/')+'create-checkout',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({categories:cats,terms:true})});
+ let j={};try{j=await r.json();}catch(_){}if(!r.ok||!j.url)throw new Error(j.error||'Could not open checkout.');return j.url;}
+window.HN={cats:PCATS,grants:()=>GR,key:n=>LOCKKEY[n],buy,me:()=>me,login:note=>{openLogin('in');if(note){const e=$('lok');e.textContent=note;e.hidden=false;}},open:n=>{const k=LOCKKEY[n];if(k&&canSee(k)){location.hash='#/c/'+k;return true;}return false;}};
 async function forgot(){const em=$('lem').value.trim();$('lerr').hidden=true;$('lok').hidden=true;
  if(!em){$('lerr').textContent='Type your email above first.';$('lerr').hidden=false;return;}
  try{await fetch(AUTH+'recover',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:em})});}catch(_){}
@@ -728,7 +745,11 @@ addEventListener('hashchange',route);route();
  if(hp.get('access_token')){SESS={at:hp.get('access_token'),rt:hp.get('refresh_token'),exp:Date.now()+(+hp.get('expires_in')||3600)*1000};try{localStorage.setItem(TKEY,JSON.stringify(SESS));}catch(_){}
   history.replaceState(null,'',location.pathname+location.search+'#library');if(hp.get('type')==='recovery'){setTimeout(()=>$('npdlg').showModal(),300);}}
  if(SESS){await tok();applySess();}
- ownUI();await Promise.all([loadGrants(),loadVideos()]);ready=true;ownUI();route();})();
+ ownUI();await Promise.all([loadGrants(),loadVideos()]);ready=true;ownUI();route();
+ if(/[?&]paid=1/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.hash);}catch(_){}
+  const bar=document.createElement('div');bar.id='paidbar';bar.textContent='Payment received. Unlocking your access...';document.body.appendChild(bar);
+  const before=JSON.stringify(GR);let n=0;const iv=setInterval(async()=>{n++;await loadGrants();if(JSON.stringify(GR)!==before||n>=20){clearInterval(iv);await refreshAll();bar.textContent=JSON.stringify(GR)!==before?'You\u2019re in. Your sections are unlocked for 30 days.':'Payment received. If your section is still locked, refresh in a minute or contact us.';setTimeout(()=>bar.remove(),7000);}},2000);}
+ else if(me){window.dispatchEvent(new Event('hn:auth'));}})();
 })();
 </script>
 
@@ -740,13 +761,40 @@ const L={'Defensive Details':['Man-to-man and help principles, broken down','Tea
 'Actions Vs Man':['Set plays built to beat man-to-man','Screening actions and timing details','Diagrams plus film of each play in action'],
 'Actions Vs Zone':['Attacks for 2-3, 3-2 and 1-3-1 zones','Where the gaps are and how to find them','Film breakdowns with coaching points'],
 'Beating Presses And Rotations':['Full-court press breaks and alignments','What to do against man and zone presses','Film of each break and how to practice it']};
-const D='Paid access: this content requires a payment plan. Contact us to get access and we will share pricing.';
-document.querySelectorAll('[data-lock]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.lock;if(window.HN&&window.HN.open(n))return;document.getElementById('lmrow').hidden=!!(window.HN&&window.HN.me());document.getElementById('lt').textContent=n;document.getElementById('ld').textContent=D;
-document.getElementById('lf').innerHTML=(L[n]||[]).map(x=>'<li>'+x+'</li>').join('');d.showModal();d.scrollTop=0;}));
-['lx','lx2'].forEach(i=>document.getElementById(i).addEventListener('click',()=>d.close()));
+const D='Paid access: unlock this section for 30 days. Pick one or more sections below.';
+const $=id=>document.getElementById(id);
+const price=n=>40*Math.floor(n/3)+15*(n%3);
+let sel={};
+function picked(){return Object.keys(sel).filter(k=>sel[k]);}
+function upd(){const n=picked().length,p=price(n);
+ $('ctot').textContent='$'+p;
+ $('lgot').textContent=n?'Buy access \u00b7 $'+p:'Pick a section';
+ $('cdeal').textContent=n===0?'Pick at least one section':n===1?'1 section \u00b7 30 days \u00b7 add 2 more for $40 total':n===2?'2 sections \u00b7 30 days \u00b7 add 1 more for $40 total':n+' sections \u00b7 30 days'+(n>=3?' \u00b7 bundle price applied':'');
+ document.querySelectorAll('#cartl .crow').forEach(r=>r.classList.toggle('on',!!sel[r.dataset.k]));}
+function draw(){const H=window.HN,C=H.cats,G=H.grants();
+ $('cartl').innerHTML=Object.keys(C).map(k=>{const g=G[k],act=g&&new Date(g)>new Date();
+  return '<label class="crow" data-k="'+k+'"><input type="checkbox" '+(sel[k]?'checked':'')+'><span class="cn">'+C[k]+(act?'<span class="ca">Active until '+new Date(g).toLocaleDateString()+' \u00b7 buying adds 30 more days</span>':'')+'</span><span class="cp">$15</span></label>';}).join('');
+ document.querySelectorAll('#cartl input').forEach(i=>i.addEventListener('change',()=>{sel[i.closest('.crow').dataset.k]=i.checked;$('cerr').hidden=true;upd();}));upd();}
+function openLock(n,pre){const H=window.HN;$('lmrow').hidden=!!H.me();$('lt').textContent=n;$('ld').textContent=D;
+ $('lf').innerHTML=(L[n]||[]).map(x=>'<li>'+x+'</li>').join('');
+ sel={};(pre||[H.key(n)]).forEach(k=>{if(k)sel[k]=true;});$('cterms').checked=false;$('cerr').hidden=true;draw();d.showModal();d.scrollTop=0;}
+document.querySelectorAll('[data-lock]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.lock;if(window.HN&&window.HN.open(n))return;openLock(n);}));
+['lx','lx2'].forEach(i=>$(i).addEventListener('click',()=>d.close()));
 d.addEventListener('click',e=>{if(e.target===d)d.close();});
-document.getElementById('lmember').addEventListener('click',e=>{e.preventDefault();d.close();window.HN&&window.HN.login();});
-document.getElementById('lgo').addEventListener('click',()=>{d.close();location.hash='#/contact?from='+encodeURIComponent(document.getElementById('lt').textContent);});})();
+$('lmember').addEventListener('click',e=>{e.preventDefault();stash();d.close();window.HN&&window.HN.login();});
+$('lcontact').addEventListener('click',()=>d.close());
+function stash(){try{sessionStorage.setItem('hn_pend',JSON.stringify({n:$('lt').textContent,c:picked()}));}catch(_){}}
+function showErr(m){$('cerr').textContent=m;$('cerr').hidden=false;}
+$('lgo').addEventListener('click',async()=>{const H=window.HN,c=picked();
+ if(!c.length)return showErr('Pick at least one section.');
+ if(!$('cterms').checked)return showErr('Please check the box to accept the 30-day access and no-refund terms.');
+ if(!H.me()){stash();d.close();H.login('Log in or create an account to buy. We will bring you right back.');return;}
+ const b=$('lgo');b.disabled=true;$('lgot').textContent='Opening checkout...';
+ try{const u=await H.buy(c);if(!u)throw new Error('no url');location.href=u;}
+ catch(e){b.disabled=false;upd();showErr(e&&e.message&&e.message!=='no url'?e.message:'Could not open checkout. Please try again.');}});
+window.addEventListener('hn:auth',()=>{let p=null;try{p=JSON.parse(sessionStorage.getItem('hn_pend')||'null');sessionStorage.removeItem('hn_pend');}catch(_){}
+ if(p&&p.n)setTimeout(()=>openLock(p.n,p.c&&p.c.length?p.c:null),400);});
+})();
 </script>
 <script>
 (function(){const ph=[].slice.call(document.querySelectorAll('.pane:not(.paid) .ph')),lk=[].slice.call(document.querySelectorAll('.pane.paid .lk'));
