@@ -367,6 +367,22 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 .adm .msg{margin:10px 0 0;color:#9fd8a8}.adm .msg.er{color:#ffb4b4}
 .mlog{margin:12px 0 0;font-size:.9rem;color:var(--mute)}.mlog a{color:#6ea8fe}
 .navlog{margin-left:auto;color:#fff;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;padding:10px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);white-space:nowrap;transition:background .15s,border-color .15s}.navlog:hover{background:rgba(255,255,255,.1);border-color:#fff}.navlog+.navcta{margin-left:10px}@media(max-width:640px){.navlog{padding:8px 14px;font-size:.72rem}}
+
+#ldlg,#npdlg{width:min(440px,94vw);padding:0;border:1px solid #2a3556;border-radius:22px;background:linear-gradient(160deg,#141b30 0%,#0d1322 60%,#0b0f1a 100%);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 80px rgba(79,120,240,.16)}
+#ldlg::backdrop,#npdlg::backdrop{background:rgba(5,8,16,.72);backdrop-filter:blur(7px)}
+.lg{padding:28px 28px 26px}
+.lgtop{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:18px;font:400 1.35rem Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase}.lgtop b{color:#6ea8fe;font-weight:400}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid #2a3556;border-radius:14px;background:rgba(255,255,255,.04);margin-bottom:20px}
+.seg button{min-height:44px;border:0;border-radius:10px;background:transparent;color:#c7cedd;font:700 .95rem Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.seg button:hover{color:#fff}.seg button.on{background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;box-shadow:0 4px 16px rgba(79,120,240,.4)}
+.lg h3{font:400 1.7rem Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0 0 6px}
+.lg input{width:100%;box-sizing:border-box;min-height:48px;border-radius:10px;border:1px solid #2a3556;background:#0b0f1a;color:#fff;padding:0 14px;font:inherit}
+.lg input:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(110,168,254,.2)}
+.pw{position:relative}.pw input{padding-right:74px}.pw button{position:absolute;right:6px;top:6px;min-height:36px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#6ea8fe;font:600 .85rem Inter,sans-serif;cursor:pointer}
+.req{list-style:none;margin:12px 0 0;padding:12px 14px;border:1px solid #2a3556;border-radius:12px;background:rgba(255,255,255,.03);display:grid;gap:8px;font-size:.88rem;color:var(--mute)}.req[hidden]{display:none}
+.req li{display:flex;gap:10px;align-items:center;transition:color .15s}.req i{font-style:normal;width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid #3a4770;display:grid;place-items:center;font-size:.72rem;font-weight:700;color:transparent;transition:background .15s,border-color .15s}
+.req li.ok2{color:#bdf0d6}.req li.ok2 i{background:#2fae74;border-color:#2fae74;color:#fff}
+.lg .row{margin-top:22px}.lg .row .go{flex:1}
 </style>
 </head>
 <body>
@@ -506,14 +522,20 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
   <div class="lrow"><button type="button" class="x2" id="lx2">Maybe later</button><button type="button" class="go sgo" id="lgo">Contact us for access <span>&rarr;</span></button></div></div>
 </div></dialog>
 <dialog id="vdlg" class="vdlg sheet"><div class="vh"><strong id="vt"></strong><button type="button" class="x" id="vx">Close</button></div><div id="vp"></div><a id="vo" target="_blank" rel="noopener">Open in a new tab ↗</a></dialog>
-<dialog id="ldlg"><form class="dlg" id="lform"><h3 id="lh">Log in</h3><p id="lp">Log in to watch the paid videos you have access to.</p>
-<label for="lem">Email</label><input id="lem" type="email" required autocomplete="username"><label for="lpw">Password</label><input id="lpw" type="password" required minlength="8" autocomplete="current-password">
+<dialog id="ldlg"><form class="dlg lg" id="lform">
+<div class="lgtop"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6ea8fe" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 4.5c3.5 3.5 3.5 11.5 0 15M19 4.5c-3.5 3.5-3.5 11.5 0 15"/></svg><span>Hoop <b>Network</b></span></div>
+<div class="seg" role="group" aria-label="Log in or create account"><button type="button" data-m="in" class="on">Log in</button><button type="button" data-m="up">Create account</button></div>
+<h3 id="lh">Welcome back</h3><p id="lp">Log in to watch the paid videos you have access to.</p>
+<label for="lem">Email</label><input id="lem" type="email" required autocomplete="username" placeholder="you@example.com">
+<label for="lpw">Password</label><div class="pw"><input id="lpw" type="password" required autocomplete="current-password" placeholder="Your password"><button type="button" id="lshow">Show</button></div>
+<ul class="req" id="lreq" hidden><li><i>&#10003;</i>At least 6 characters</li><li><i>&#10003;</i>One uppercase letter</li><li><i>&#10003;</i>One symbol (like ! @ # $ %)</li></ul>
 <div class="ok" id="lerr" hidden style="background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.4);color:#ffb4b4"></div>
 <div class="ok" id="lok" hidden></div>
-<p class="mlog"><a href="#" id="lswap">New here? Create an account</a> &middot; <a href="#" id="lforgot">Forgot password?</a></p>
+<p class="mlog"><a href="#" id="lforgot">Forgot password?</a></p>
 <div class="row"><button type="button" class="x" id="lcx">Cancel</button><button type="submit" class="go" id="lgo2">Log in</button></div></form></dialog>
-<dialog id="npdlg"><form class="dlg" id="npform"><h3>Set a new password</h3><p>Choose a new password for your account.</p>
-<label for="npw">New password</label><input id="npw" type="password" required minlength="8" autocomplete="new-password">
+<dialog id="npdlg"><form class="dlg lg" id="npform"><h3>Set a new password</h3><p>Choose a new password for your account.</p>
+<label for="npw">New password</label><input id="npw" type="password" required autocomplete="new-password">
+<ul class="req" id="npreq"><li><i>&#10003;</i>At least 6 characters</li><li><i>&#10003;</i>One uppercase letter</li><li><i>&#10003;</i>One symbol (like ! @ # $ %)</li></ul>
 <div class="ok" id="nperr" hidden style="background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.4);color:#ffb4b4"></div>
 <div class="row"><button type="button" class="x" id="npx">Cancel</button><button type="submit" class="go">Save password</button></div></form></dialog>
 <dialog id="adlg"><grammarly-extension data-grammarly-shadow-root="true" style="visibility: visible !important; position: absolute; top: -1px; left: -1px; pointer-events: none; margin: 0px; border: 0px; --rem: 16;" class="dnXmp"></grammarly-extension><grammarly-extension data-grammarly-shadow-root="true" style="visibility: visible !important; position: absolute; top: -1px; left: -1px; pointer-events: none; margin: 0px; border: 0px; --rem: 16;" class="dnXmp"></grammarly-extension><form class="dlg" id="aform"><h3>Add a video</h3><p>Paste a YouTube or Vimeo link, or a direct .mp4 link.</p>
@@ -639,34 +661,41 @@ document.addEventListener('click',async e=>{const rv=e.target.closest&&e.target.
 document.addEventListener('click',e=>{if(e.target.id==='privlink'){e.preventDefault();$('pdlg').showModal();$('pdlg').scrollTop=0;}
  if(e.target.id==='ownlink'||(e.target.id==='navlogin'&&!e.target.dataset.out)){e.preventDefault();openLogin('in');}
  if(e.target.id==='navlogin'&&e.target.dataset.out){e.preventDefault();setSess(null);}
- if(e.target.id==='lswap'){e.preventDefault();openLogin(mode==='in'?'up':'in',true);}
+ const sg=e.target.closest&&e.target.closest('#lform .seg button');if(sg){e.preventDefault();setMode(sg.dataset.m);$('lerr').hidden=true;$('lok').hidden=true;}
  if(e.target.id==='lforgot'){e.preventDefault();forgot();}
  if(e.target.id==='ownout'){e.preventDefault();setSess(null);}});
 $('lcx').addEventListener('click',()=>$('ldlg').close());$('px').addEventListener('click',()=>$('pdlg').close());$('pdlg').addEventListener('click',e=>{if(e.target===$('pdlg'))$('pdlg').close();});
-function openLogin(m,keep){mode=m;if(!keep)$('lform').reset();$('lerr').hidden=true;$('lok').hidden=true;
- $('lh').textContent=m==='in'?'Log in':'Create your account';
+const pwChecks=p=>[p.length>=6,/[A-Z]/.test(p),/[^A-Za-z0-9\s]/.test(p)];
+function reqUI(inp,ul){const c=pwChecks(inp.value);[].forEach.call(ul.children,(li,i)=>{li.className=c[i]?'ok2':'';});return c.every(Boolean);}
+function chk(){return reqUI($('lpw'),$('lreq'));}
+function setMode(m){mode=m;document.querySelectorAll('#lform .seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ $('lh').textContent=m==='in'?'Welcome back':'Create your account';
  $('lp').textContent=m==='in'?'Log in to watch the paid videos you have access to.':'Use the email you will pay with. Paid access is linked to this email.';
- $('lgo2').textContent=m==='in'?'Log in':'Create account';$('lswap').textContent=m==='in'?'New here? Create an account':'Already have an account? Log in';
- $('lpw').autocomplete=m==='in'?'current-password':'new-password';$('lforgot').hidden=m!=='in';
+ $('lgo2').textContent=m==='in'?'Log in':'Create account';
+ $('lpw').autocomplete=m==='in'?'current-password':'new-password';$('lpw').placeholder=m==='in'?'Your password':'Create a password';$('lforgot').hidden=m!=='in';$('lreq').hidden=m==='in';chk();}
+function openLogin(m,keep){if(!keep)$('lform').reset();$('lerr').hidden=true;$('lok').hidden=true;$('lpw').type='password';$('lshow').textContent='Show';setMode(m);
  if(!$('ldlg').open)$('ldlg').showModal();}
+$('lpw').addEventListener('input',chk);
+$('lshow').addEventListener('click',()=>{const p=$('lpw'),s=p.type==='password';p.type=s?'text':'password';$('lshow').textContent=s?'Hide':'Show';});
+$('npw').addEventListener('input',()=>reqUI($('npw'),$('npreq')));
 window.HN={me:()=>me,login:()=>openLogin('in'),open:n=>{const k=LOCKKEY[n];if(k&&canSee(k)){location.hash='#/c/'+k;return true;}return false;}};
 async function forgot(){const em=$('lem').value.trim();$('lerr').hidden=true;$('lok').hidden=true;
  if(!em){$('lerr').textContent='Type your email above first.';$('lerr').hidden=false;return;}
  try{await fetch(AUTH+'recover',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:em})});}catch(_){}
  $('lok').textContent='If that email has an account, we sent a link to reset the password.';$('lok').hidden=false;}
-$('lform').addEventListener('submit',async e=>{e.preventDefault();const b=$('lgo2');b.disabled=true;$('lerr').hidden=true;$('lok').hidden=true;
+$('lform').addEventListener('submit',async e=>{e.preventDefault();if(mode==='up'&&!chk()){$('lerr').textContent='Your password needs everything in the checklist.';$('lerr').hidden=false;return;}const b=$('lgo2');b.disabled=true;$('lerr').hidden=true;$('lok').hidden=true;
  const body=JSON.stringify({email:$('lem').value.trim(),password:$('lpw').value});
  try{
   if(mode==='up'){const r=await fetch(AUTH+'signup',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body});const j=await r.json().catch(()=>({}));
    if(!r.ok)throw new Error(j.msg||j.error_description||'Could not create the account.');
    if(j.access_token){setSess({at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000});$('ldlg').close();}
-   else{$('lok').textContent='Account created. Check your email for a confirmation link, then log in.';$('lok').hidden=false;mode='in';$('lh').textContent='Log in';$('lgo2').textContent='Log in';$('lswap').textContent='New here? Create an account';$('lforgot').hidden=false;}}
+   else{$('lok').textContent='Account created. Check your email for a confirmation link, then log in.';$('lok').hidden=false;setMode('in');}}
   else{const r=await fetch(AUTH+'token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body});const j=await r.json().catch(()=>({}));
    if(!r.ok)throw new Error(/confirm/i.test(j.msg||j.error_description||'')?'Please confirm your email first. Check your inbox for the link.':'Wrong email or password.');
    setSess({at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000});$('ldlg').close();}}
  catch(er){$('lerr').textContent=er.message;$('lerr').hidden=false;}b.disabled=false;});
 $('npx').addEventListener('click',()=>$('npdlg').close());
-$('npform').addEventListener('submit',async e=>{e.preventDefault();$('nperr').hidden=true;const t=await tok();
+$('npform').addEventListener('submit',async e=>{e.preventDefault();$('nperr').hidden=true;if(!reqUI($('npw'),$('npreq'))){$('nperr').textContent='Your password needs everything in the checklist.';$('nperr').hidden=false;return;}const t=await tok();
  try{const r=await fetch(AUTH+'user',{method:'PUT',headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({password:$('npw').value})});if(!r.ok)throw 0;$('npdlg').close();$('npform').reset();}
  catch(_){$('nperr').textContent='Could not save that password. Try a longer one.';$('nperr').hidden=false;}});
 $('lib').addEventListener('click',e=>{
