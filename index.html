@@ -449,6 +449,8 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 @media(max-width:640px){.hero{min-height:0;justify-content:flex-start;padding:calc(56.25vw + 26px) 6vw 56px}.hero>.hv{left:0;top:0;width:100%;height:auto;aspect-ratio:16/9;transform:none;overflow:hidden}.hv video{object-fit:contain}.hv video.bars{transform:scale(1.3333)}.hv::after{background:linear-gradient(to bottom,rgba(11,15,26,0) 75%,#0b0f1a 100%)}}
 .cmo{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;color:#c7cedd;font-size:.9rem}.cmo select{background:#0b0f1a;color:#fff;border:1px solid #222c44;border-radius:10px;padding:9px 12px;font:inherit;font-size:.95rem;cursor:pointer}
 @media(min-width:641px){.hero{--vw:min(60vw,860px,calc(86vh*16/9));min-height:calc(var(--vw)*.5625 + 130px);padding-bottom:60px}.hero>.hv{width:var(--vw)}.hero>h1{position:absolute;left:0;top:0;width:100%;height:calc(var(--vw)*.5625);margin:0;padding:0 2vw;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-size:clamp(1.1rem,3vw,3rem);line-height:1.05}.hero>h1 span{flex:0 0 calc((100% - var(--vw))/2 - 3vw);text-align:center}}
+.hero>h1 i{font-style:normal}
+@media(min-width:641px){.hero>h1{font-size:min(8rem,calc(((100vw - var(--vw))/2 - 5vw)/4.5));line-height:1.02;text-transform:capitalize}.hero>h1 i{display:block;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -461,7 +463,7 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 
 <header class="hero" id="top">
   <div class="hv" aria-hidden="true"><video muted playsinline preload="auto" tabindex="-1"></video><video muted playsinline preload="none" tabindex="-1"></video></div>
-  <h1><span class="h1a">Grow your</span> <span class="h1b">basketball IQ.</span></h1>
+  <h1><span class="h1a"><i>Grow</i> <i>your</i></span> <span class="h1b"><i>basketball</i> <i>IQ.</i></span></h1>
   <a class="btn" href="#library">Explore the free video library</a>
 <a class="cue" href="#library" aria-label="See the video library">↓</a></header>
 
