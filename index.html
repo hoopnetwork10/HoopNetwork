@@ -355,12 +355,24 @@ footer#sitefoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:c
 dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8px 34px 34px;color:#c7cedd;font-size:.95rem;line-height:1.65}
 .pbody h4{font:800 .72rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);margin:24px 0 8px}.pbody p{margin:0 0 10px}.pbody ul{margin:0 0 10px;padding-left:20px}.pbody li{margin:0 0 6px}.pbody a{color:var(--sky)}.pbody b{color:#fff}
 @media(max-width:760px){.pbody{padding:6px 22px 28px}}
-.hero{--iw:min(100vw,860px,calc((100vh - 200px)/.667));min-height:0;justify-content:flex-start;padding:calc(var(--iw)*.575) 5vw 56px;background:linear-gradient(to bottom,rgba(0,0,0,0) calc(var(--iw)*.50),#000 calc(var(--iw)*.667)),linear-gradient(to right,#000 0,rgba(0,0,0,0) 9%,rgba(0,0,0,0) 91%,#000 100%) center top/var(--iw) 100% no-repeat,url(6b854f2f-9c33-45f8-beb8-600d5ba2aeda.jpeg) center top/var(--iw) auto no-repeat #000}.hero h1{margin-bottom:26px}@media(max-width:640px){.hero{--iw:150vw;padding-bottom:64px}.hero h1{font-size:clamp(2.2rem,10vw,3rem);margin-bottom:22px}}</style>
+.hero{--iw:min(100vw,860px,calc((100vh - 200px)/.667));min-height:0;justify-content:flex-start;padding:calc(var(--iw)*.575) 5vw 56px;background:linear-gradient(to bottom,rgba(0,0,0,0) calc(var(--iw)*.50),#000 calc(var(--iw)*.667)),linear-gradient(to right,#000 0,rgba(0,0,0,0) 9%,rgba(0,0,0,0) 91%,#000 100%) center top/var(--iw) 100% no-repeat,url(6b854f2f-9c33-45f8-beb8-600d5ba2aeda.jpeg) center top/var(--iw) auto no-repeat #000}.hero h1{margin-bottom:26px}@media(max-width:640px){.hero{--iw:150vw;padding-bottom:64px}.hero h1{font-size:clamp(2.2rem,10vw,3rem);margin-bottom:22px}}
+.adm{padding:28px 0 60px}.adm h1{margin:0 0 6px;font-size:1.8rem}.adm .sub2{color:var(--mute);margin:0 0 22px}
+.adm form{display:grid;gap:12px;max-width:560px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:18px}
+.adm label{font-size:.85rem;color:#aeb8d0;display:block;margin-bottom:4px}
+.adm input[type=email],.adm input[type=date],.adm input[type=text]{width:100%;box-sizing:border-box;min-height:46px;border-radius:10px;border:1px solid var(--line);background:#0b0f1a;color:#fff;padding:0 12px;font:inherit}
+.adm .cks{display:grid;gap:8px}.adm .cks label{display:flex;gap:10px;align-items:center;color:#e8ecf6;font-size:.95rem;margin:0}
+.adm .btn2{background:var(--blue);color:#fff;border:0;border-radius:10px;min-height:46px;padding:0 22px;font:700 1rem Inter,sans-serif;cursor:pointer}
+.adm table{width:100%;border-collapse:collapse;margin-top:26px;font-size:.92rem}.adm th,.adm td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.adm th{color:var(--mute);font-weight:600}.adm .rv{background:transparent;color:#ffb4b4;border:1px solid rgba(255,120,120,.4);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+.adm .msg{margin:10px 0 0;color:#9fd8a8}.adm .msg.er{color:#ffb4b4}
+.mlog{margin:12px 0 0;font-size:.9rem;color:var(--mute)}.mlog a{color:#6ea8fe}
+.links a#navlogin{cursor:pointer}
+</style>
 </head>
 <body>
 <nav>
   <a class="logo" href="#top"><svg class="ball" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 4.5c3.5 3.5 3.5 11.5 0 15M19 4.5c-3.5 3.5-3.5 11.5 0 15"/></svg><span>Hoop <b>Network</b></span></a>
-  <div class="links"><a href="#top">Home</a><a href="#library">Free videos</a><a href="#team">Team access</a><a href="#sessions">Strategy sessions</a></div>
+  <div class="links"><a href="#top">Home</a><a href="#library">Free videos</a><a href="#team">Team access</a><a href="#sessions">Strategy sessions</a><a href="#" id="navlogin">Log in</a></div>
   <a class="navcta" href="#/contact">Contact us</a>
 </nav>
 <div id="home">
@@ -431,7 +443,7 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 <label for="cr">What is this about?</label><select id="cr" required><option value="">Choose one</option><option>Team access (locked videos)</option><option>Strategy session</option><option>Question about the free videos</option><option>Something else</option></select>
 <label for="cm">Message</label><textarea id="cm" rows="6" required="" maxlength="2000"></textarea>
 <button type="submit" class="btn" style="margin-top:22px">Send message</button><div class="ok" id="cstat" hidden=""></div></form></div></main>
-<footer id="sitefoot">&copy; Hoop Network<a href="#" id="privlink">Privacy Policy</a><span id="ownbar"><a href="#" id="ownlink">Owner login</a></span></footer>
+<footer id="sitefoot">&copy; Hoop Network<a href="#" id="privlink">Privacy Policy</a><span id="ownbar"><a href="#" id="ownlink">Log in</a></span></footer>
 <dialog id="pdlg" class="sheet psheet"><div class="sh one" style="--tc:#6ea8fe">
   <button type="button" class="sx" id="px" aria-label="Close">&times;</button>
   <div class="lh" style="text-align:left"><div class="sk">LEGAL</div><h3>Privacy Policy</h3><p class="sl" style="margin:0">Last updated October 12, 2026</p></div>
@@ -490,13 +502,20 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
   <p class="sl" id="ld"></p></div>
   <div class="lbody"><div class="sb2">What&rsquo;s inside</div><ul class="sf" id="lf"></ul>
   <div class="lnote"><b>Paid access</b><span>This section requires a payment plan. Contact us and we&rsquo;ll share pricing and get your coaching staff and roster set up.</span></div>
+  <p class="mlog" id="lmrow">Already paid? <a href="#" id="lmember">Log in</a></p>
   <div class="lrow"><button type="button" class="x2" id="lx2">Maybe later</button><button type="button" class="go sgo" id="lgo">Contact us for access <span>&rarr;</span></button></div></div>
 </div></dialog>
 <dialog id="vdlg" class="vdlg sheet"><div class="vh"><strong id="vt"></strong><button type="button" class="x" id="vx">Close</button></div><div id="vp"></div><a id="vo" target="_blank" rel="noopener">Open in a new tab ↗</a></dialog>
-<dialog id="ldlg"><form class="dlg" id="lform"><h3>Owner login</h3><p>Sign in to add or remove videos.</p>
-<label for="lem">Email</label><input id="lem" type="email" required autocomplete="username" value="hoopnetwork10@gmail.com"><label for="lpw">Password</label><input id="lpw" type="password" required autocomplete="current-password">
+<dialog id="ldlg"><form class="dlg" id="lform"><h3 id="lh">Log in</h3><p id="lp">Log in to watch the paid videos you have access to.</p>
+<label for="lem">Email</label><input id="lem" type="email" required autocomplete="username"><label for="lpw">Password</label><input id="lpw" type="password" required minlength="8" autocomplete="current-password">
 <div class="ok" id="lerr" hidden style="background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.4);color:#ffb4b4"></div>
-<div class="row"><button type="button" class="x" id="lcx">Cancel</button><button type="submit" class="go" id="lgo2">Sign in</button></div></form></dialog>
+<div class="ok" id="lok" hidden></div>
+<p class="mlog"><a href="#" id="lswap">New here? Create an account</a> &middot; <a href="#" id="lforgot">Forgot password?</a></p>
+<div class="row"><button type="button" class="x" id="lcx">Cancel</button><button type="submit" class="go" id="lgo2">Log in</button></div></form></dialog>
+<dialog id="npdlg"><form class="dlg" id="npform"><h3>Set a new password</h3><p>Choose a new password for your account.</p>
+<label for="npw">New password</label><input id="npw" type="password" required minlength="8" autocomplete="new-password">
+<div class="ok" id="nperr" hidden style="background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.4);color:#ffb4b4"></div>
+<div class="row"><button type="button" class="x" id="npx">Cancel</button><button type="submit" class="go">Save password</button></div></form></dialog>
 <dialog id="adlg"><grammarly-extension data-grammarly-shadow-root="true" style="visibility: visible !important; position: absolute; top: -1px; left: -1px; pointer-events: none; margin: 0px; border: 0px; --rem: 16;" class="dnXmp"></grammarly-extension><grammarly-extension data-grammarly-shadow-root="true" style="visibility: visible !important; position: absolute; top: -1px; left: -1px; pointer-events: none; margin: 0px; border: 0px; --rem: 16;" class="dnXmp"></grammarly-extension><form class="dlg" id="aform"><h3>Add a video</h3><p>Paste a YouTube or Vimeo link, or a direct .mp4 link.</p>
 <label for="at">Title</label><input id="at" required="" maxlength="80"><label for="au">Video link</label><input id="au" type="url" required="" placeholder="https://">
 <label for="ad">Short description</label><textarea id="ad" rows="2" maxlength="160" spellcheck="false"></textarea>
@@ -546,6 +565,12 @@ f.hidden=true;ok.hidden=false;btn.disabled=false;});
 (function(){
 const DATA=JSON.parse(document.getElementById('data').textContent||'{}');DATA.v=DATA.v||{};
 const CATS={defense:'Defense',man:'Man To Man Concepts',zone:'How To Beat A Zone',press:'How To Press'};
+const OWNER_EMAIL='hoopnetwork10@gmail.com';
+const PCATS={p_details:'Defensive Details',p_inbound:'Inbound Plays',p_man:'Actions Vs Man',p_zone:'Actions Vs Zone',p_press:'Beating Presses And Rotations'};
+const LOCKKEY={};Object.keys(PCATS).forEach(k=>{LOCKKEY[PCATS[k]]=k;});
+const ALLC=Object.assign({},CATS,PCATS);
+let me=null,GR={},ready=false,mode='in';
+function canSee(k){return owner||(k in GR&&(!GR[k]||new Date(GR[k])>new Date()));}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let owner=false,cur=null;
@@ -556,38 +581,94 @@ function parse(u){let m;
  if(/\.(mp4|webm|mov)(\?|$)/i.test(u))return{k:'v',s:u};
  return{k:'l',s:u};}
 const CDESC={defense:'Man-to-man principles, help rotations and team defensive concepts, broken down on film.',man:'Set plays and actions built to beat man-to-man defense.',zone:'How to attack 2-3, 3-2 and 1-3-1 zones and find the gaps.',press:'Break the full-court press with clear alignments and smart reads.'};
+Object.assign(CDESC,{p_details:'Full breakdowns of team defense, with reads and counters.',p_inbound:'Sideline and baseline out-of-bounds sets, with options and counters.',p_man:'Set plays and screening actions built to beat man-to-man defense.',p_zone:'Attacks for 2-3, 3-2 and 1-3-1 zones, and where the gaps are.',p_press:'Full-court press breaks, alignments and rotations.'});
 function ytid(u){const m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);return m&&m[1];}
 function card(v,i){const id=ytid(v.u);
- return '<article class="vc"><button type="button" class="thumb" data-i="'+i+'" aria-label="Play '+esc(v.t)+'">'+(id?'<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">':'')+'<span class="shade"></span><span class="lab">HOOP NETWORK</span>'+PLAY+'<span class="wtag">WATCH NOW</span></button><div class="vb"><div class="vk">'+esc(CATS[cur])+'</div><h4>'+esc(v.t)+'</h4>'+(v.d?'<p>'+esc(v.d)+'</p>':'')+(owner?'<button class="del" data-del="'+i+'">Remove video</button>':'')+'</div></article>';}
+ return '<article class="vc"><button type="button" class="thumb" data-i="'+i+'" aria-label="Play '+esc(v.t)+'">'+(id?'<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">':'')+'<span class="shade"></span><span class="lab">HOOP NETWORK</span>'+PLAY+'<span class="wtag">WATCH NOW</span></button><div class="vb"><div class="vk">'+esc(ALLC[cur])+'</div><h4>'+esc(v.t)+'</h4>'+(v.d?'<p>'+esc(v.d)+'</p>':'')+(owner?'<button class="del" data-del="'+i+'">Remove video</button>':'')+'</div></article>';}
 function empty(){return '<div class="vempty"><div class="vei"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div><h4>New videos are on the way</h4><p>'+(owner?'Use + Add video to post the first one in this category.':'We are adding new Hoop Network instruction here soon. Check back shortly.')+'</p><a class="btn small" href="#/contact">Get notified: contact us</a></div>';}
 function render(){const lib=$('lib'),list=DATA.v[cur]||[],n=list.length;
- const chips=Object.keys(CATS).map(k=>'<a class="chip'+(k===cur?' on':'')+'" href="#/c/'+k+'">'+esc(CATS[k])+'</a>').join('');
+ const paid=!!PCATS[cur],grp=paid?Object.keys(PCATS).filter(canSee):Object.keys(CATS),chips=grp.map(k=>'<a class="chip'+(k===cur?' on':'')+'" href="#/c/'+k+'">'+esc(ALLC[k])+'</a>').join('');
  lib.innerHTML='<div class="wrap"><a class="back" href="#library">&larr; All categories</a>'
- +'<section class="chead"><div class="cbg"></div><div class="cin"><span class="ck">FREE &middot; PLAY LIBRARY</span><h1>'+esc(CATS[cur])+'</h1><p>'+esc(CDESC[cur])+'</p><div class="cmeta"><span><b>'+n+'</b> '+(n===1?'video':'videos')+'</span><span>Free to watch</span>'+(owner?'<button class="btn small" id="addv">+ Add video</button>':'')+'</div></div></section>'
+ +'<section class="chead"><div class="cbg"></div><div class="cin"><span class="ck">'+(paid?'MEMBERS &middot; PAID ACCESS':'FREE &middot; PLAY LIBRARY')+'</span><h1>'+esc(ALLC[cur])+'</h1><p>'+esc(CDESC[cur])+'</p><div class="cmeta"><span><b>'+n+'</b> '+(n===1?'video':'videos')+'</span><span>'+(paid?'Member access':'Free to watch')+'</span>'+(owner?'<button class="btn small" id="addv">+ Add video</button>':'')+'</div></div></section>'
  +'<div class="chips" role="navigation" aria-label="Categories">'+chips+'</div>'
  +(n?'<div class="vgrid">'+list.map(card).join('')+'</div>':empty())+'</div>';
- const src=document.querySelector('a.cat[href="#/c/'+cur+'"] .ph'),bg=lib.querySelector('.cbg');if(src&&bg)bg.style.backgroundImage=src.style.backgroundImage;}
-function route(){if(location.hash.split('?')[0]==='#/contact'){const q=new URLSearchParams(location.hash.split('?')[1]||''),fr=q.get('from')||'';$('cform').dataset.from=fr;if(fr)$('cr').value='Team access (locked videos)';cur=null;$('home').hidden=true;$('lib').hidden=true;$('cpg').hidden=false;document.title='Contact · Hoop Network';window.scrollTo(0,0);return;}if(!$('cpg').hidden){$('cform').reset();$('cform').dataset.from='';$('cstat').hidden=true;}$('cpg').hidden=true;const m=location.hash.match(/^#\/c\/(\w+)/);
- if(m&&CATS[m[1]]){cur=m[1];$('home').hidden=true;$('lib').hidden=false;render();document.title=CATS[cur]+' Library · Hoop Network';window.scrollTo(0,0);}
+ const src=document.querySelector('a.cat[href="#/c/'+cur+'"] .ph')||document.querySelector('[data-lock="'+(PCATS[cur]||'')+'"] .lk'),bg=lib.querySelector('.cbg');if(src&&bg)bg.style.backgroundImage=src.style.backgroundImage;}
+function route(){if(location.hash==='#/admin'){if(!owner){if(ready){location.hash='#top';}return;}cur=null;$('home').hidden=true;$('cpg').hidden=true;$('lib').hidden=false;adminPage();document.title='Manage access · Hoop Network';window.scrollTo(0,0);return;}if(location.hash.split('?')[0]==='#/contact'){const q=new URLSearchParams(location.hash.split('?')[1]||''),fr=q.get('from')||'';$('cform').dataset.from=fr;if(fr)$('cr').value='Team access (locked videos)';cur=null;$('home').hidden=true;$('lib').hidden=true;$('cpg').hidden=false;document.title='Contact · Hoop Network';window.scrollTo(0,0);return;}if(!$('cpg').hidden){$('cform').reset();$('cform').dataset.from='';$('cstat').hidden=true;}$('cpg').hidden=true;const m=location.hash.match(/^#\/c\/(\w+)/);
+ if(m&&ALLC[m[1]]){cur=m[1];$('home').hidden=true;$('lib').hidden=false;
+  if(PCATS[cur]&&!canSee(cur)){if(ready){cur=null;location.hash='#library';return;}$('lib').innerHTML='<div class="wrap"><p style="padding:90px 0;color:var(--mute)">Loading&hellip;</p></div>';return;}
+  render();document.title=ALLC[cur]+' Library · Hoop Network';window.scrollTo(0,0);}
  else{cur=null;$('lib').hidden=true;$('home').hidden=false;document.title='Hoop Network | Free Basketball Film & Play Breakdowns';const el=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}}
 const AUTH=SB_URL.replace('/rest/v1/','/auth/v1/'),TKEY='hn_owner_session';
 let SESS=null;try{SESS=JSON.parse(localStorage.getItem(TKEY)||'null');}catch(_){}
-function setSess(x){SESS=x;try{x?localStorage.setItem(TKEY,JSON.stringify(x)):localStorage.removeItem(TKEY);}catch(_){}owner=!!x;ownUI();if(cur)render();}
-function ownUI(){const b=$('ownbar');b.innerHTML=owner?'<span>Owner mode · <a href="#" id="ownout">Log out</a></span>':'<a href="#" id="ownlink">Owner login</a>';}
+function jwtEmail(t){try{return (JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||'').toLowerCase();}catch(_){return '';}}
+function applySess(){me=SESS?jwtEmail(SESS.at)||null:null;owner=!!me&&me===OWNER_EMAIL;}
+async function refreshAll(){GR={};ownUI();await Promise.all([loadGrants(),loadVideos()]);ownUI();if(cur&&PCATS[cur]&&!canSee(cur)){cur=null;location.hash='#library';}else if(location.hash==='#/admin')route();else if(cur)render();}
+function setSess(x){SESS=x;try{x?localStorage.setItem(TKEY,JSON.stringify(x)):localStorage.removeItem(TKEY);}catch(_){}applySess();refreshAll();}
+function ownUI(){const b=$('ownbar');b.innerHTML=owner?'<span>Owner mode · <a href="#/admin">Manage access</a> · <a href="#" id="ownout">Log out</a></span>':(me?'<span>'+esc(me)+' · <a href="#" id="ownout">Log out</a></span>':'<a href="#" id="ownlink">Log in</a>');
+ const n=$('navlogin');if(n){n.textContent=me?'Log out':'Log in';n.dataset.out=me?'1':'';}
+ document.querySelectorAll('[data-lock]').forEach(x=>{const k=LOCKKEY[x.dataset.lock],v=x.querySelector('.view');if(v)v.textContent=(k&&canSee(k))?'Open \u2192':'\uD83D\uDD12 Locked';});}
 async function tok(){if(!SESS)return null;if(SESS.exp-Date.now()>60000)return SESS.at;
  try{const r=await fetch(AUTH+'token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:SESS.rt})});if(!r.ok)throw 0;const j=await r.json();SESS={at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000};try{localStorage.setItem(TKEY,JSON.stringify(SESS));}catch(_){}return SESS.at;}catch(_){setSess(null);return null;}}
-async function sb(method,path,body){const t=await tok();if(!t)throw new Error('Please log in again.');
- const r=await fetch(SB_URL+path,{method,headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json',Prefer:'return=representation'},body:body?JSON.stringify(body):undefined});
+async function sb(method,path,body,prefer){const t=await tok();if(!t)throw new Error('Please log in again.');
+ const r=await fetch(SB_URL+path,{method,headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json',Prefer:prefer||'return=representation'},body:body?JSON.stringify(body):undefined});
  if(!r.ok)throw new Error('Could not save ('+r.status+').');return r.status===204?null:r.json();}
-async function loadVideos(){try{const r=await fetch(SB_URL+'videos?select=id,category,title,url,description&order=position.asc,created_at.asc',{headers:{apikey:SB_KEY}});if(!r.ok)return;const rows=await r.json();DATA.v={};rows.forEach(x=>{(DATA.v[x.category]=DATA.v[x.category]||[]).push({id:x.id,t:x.title,u:x.url,d:x.description||''});});if(cur)render();}catch(_){}}
+async function loadGrants(){GR={};if(!SESS)return;try{const t=await tok();if(!t)return;const r=await fetch(SB_URL+'access_grants?select=category,expires_at',{headers:{apikey:SB_KEY,Authorization:'Bearer '+t}});if(!r.ok)return;(await r.json()).forEach(x=>{GR[x.category]=x.expires_at;});}catch(_){}}
+async function loadVideos(){try{const t=SESS?await tok():null;const h={apikey:SB_KEY};if(t)h.Authorization='Bearer '+t;const r=await fetch(SB_URL+'videos?select=id,category,title,url,description&order=position.asc,created_at.asc',{headers:h});if(!r.ok)return;const rows=await r.json();DATA.v={};rows.forEach(x=>{(DATA.v[x.category]=DATA.v[x.category]||[]).push({id:x.id,t:x.title,u:x.url,d:x.description||''});});if(cur&&!(PCATS[cur]&&!canSee(cur)))render();}catch(_){}}
+const fmtD=s=>s?new Date(s).toLocaleDateString():'No expiry';
+async function adminPage(){const lib=$('lib');
+ lib.innerHTML='<div class="wrap adm"><a class="back" href="#top">&larr; Back home</a><h1>Manage paid access</h1><p class="sub2">After someone pays, enter the email they signed up with and choose what they can watch.</p>'
+ +'<form id="gform"><div><label for="gem">Customer email</label><input id="gem" type="email" required></div>'
+ +'<div><label>Categories</label><div class="cks">'+Object.keys(PCATS).map(k=>'<label><input type="checkbox" name="gc" value="'+k+'"> '+esc(PCATS[k])+'</label>').join('')+'<label><input type="checkbox" id="gall"> All categories</label></div></div>'
+ +'<div><label for="gex">Access ends (optional)</label><input id="gex" type="date"></div>'
+ +'<div><label for="gno">Note (optional)</label><input id="gno" type="text" maxlength="200" placeholder="e.g. Team plan, paid Jan 1"></div>'
+ +'<button class="btn2" type="submit">Give access</button><p class="msg" id="gmsg" hidden></p></form>'
+ +'<table><thead><tr><th>Email</th><th>Category</th><th>Ends</th><th>Note</th><th></th></tr></thead><tbody id="gbody"><tr><td colspan="5">Loading&hellip;</td></tr></tbody></table></div>';
+ $('gall').addEventListener('change',e=>{document.querySelectorAll('input[name=gc]').forEach(c=>{c.checked=e.target.checked;});});
+ $('gform').addEventListener('submit',async e=>{e.preventDefault();const m=$('gmsg');m.hidden=true;m.className='msg';
+  const em=$('gem').value.trim().toLowerCase(),cats=[].slice.call(document.querySelectorAll('input[name=gc]:checked')).map(c=>c.value);
+  if(!cats.length){m.textContent='Pick at least one category.';m.className='msg er';m.hidden=false;return;}
+  const ex=$('gex').value?new Date($('gex').value+'T23:59:59').toISOString():null,no=$('gno').value.trim()||null;
+  try{await sb('POST','access_grants?on_conflict=email,category',cats.map(c=>({email:em,category:c,expires_at:ex,note:no})),'resolution=merge-duplicates,return=minimal');m.textContent='Access given to '+em+'.';m.hidden=false;$('gform').reset();loadAdmin();}
+  catch(er){m.textContent=er.message;m.className='msg er';m.hidden=false;}});
+ loadAdmin();}
+async function loadAdmin(){const tb=$('gbody');if(!tb)return;
+ try{const rows=await sb('GET','access_grants?select=id,email,category,expires_at,note&order=email.asc,category.asc');
+  tb.innerHTML=rows.length?rows.map(r=>'<tr><td>'+esc(r.email)+'</td><td>'+esc(PCATS[r.category]||r.category)+'</td><td>'+esc(fmtD(r.expires_at))+'</td><td>'+esc(r.note||'')+'</td><td><button class="rv" data-rv="'+esc(r.id)+'">Revoke</button></td></tr>').join(''):'<tr><td colspan="5">No one has access yet.</td></tr>';}
+ catch(er){tb.innerHTML='<tr><td colspan="5">'+esc(er.message)+'</td></tr>';}}
+document.addEventListener('click',async e=>{const rv=e.target.closest&&e.target.closest('[data-rv]');if(rv&&confirm('Remove this access?')){try{await sb('DELETE','access_grants?id=eq.'+encodeURIComponent(rv.dataset.rv));loadAdmin();}catch(er){alert(er.message);}}});
 document.addEventListener('click',e=>{if(e.target.id==='privlink'){e.preventDefault();$('pdlg').showModal();$('pdlg').scrollTop=0;}
- if(e.target.id==='ownlink'){e.preventDefault();$('lform').reset();$('lerr').hidden=true;$('ldlg').showModal();}
+ if(e.target.id==='ownlink'||(e.target.id==='navlogin'&&!e.target.dataset.out)){e.preventDefault();openLogin('in');}
+ if(e.target.id==='navlogin'&&e.target.dataset.out){e.preventDefault();setSess(null);}
+ if(e.target.id==='lswap'){e.preventDefault();openLogin(mode==='in'?'up':'in',true);}
+ if(e.target.id==='lforgot'){e.preventDefault();forgot();}
  if(e.target.id==='ownout'){e.preventDefault();setSess(null);}});
 $('lcx').addEventListener('click',()=>$('ldlg').close());$('px').addEventListener('click',()=>$('pdlg').close());$('pdlg').addEventListener('click',e=>{if(e.target===$('pdlg'))$('pdlg').close();});
-$('lform').addEventListener('submit',async e=>{e.preventDefault();const b=$('lgo2');b.disabled=true;$('lerr').hidden=true;
- try{const r=await fetch(AUTH+'token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:$('lem').value.trim(),password:$('lpw').value})});if(!r.ok)throw 0;const j=await r.json();
-  setSess({at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000});$('ldlg').close();}
- catch(_){$('lerr').textContent='Wrong email or password.';$('lerr').hidden=false;}b.disabled=false;});
+function openLogin(m,keep){mode=m;if(!keep)$('lform').reset();$('lerr').hidden=true;$('lok').hidden=true;
+ $('lh').textContent=m==='in'?'Log in':'Create your account';
+ $('lp').textContent=m==='in'?'Log in to watch the paid videos you have access to.':'Use the email you will pay with. Paid access is linked to this email.';
+ $('lgo2').textContent=m==='in'?'Log in':'Create account';$('lswap').textContent=m==='in'?'New here? Create an account':'Already have an account? Log in';
+ $('lpw').autocomplete=m==='in'?'current-password':'new-password';$('lforgot').hidden=m!=='in';
+ if(!$('ldlg').open)$('ldlg').showModal();}
+window.HN={me:()=>me,login:()=>openLogin('in'),open:n=>{const k=LOCKKEY[n];if(k&&canSee(k)){location.hash='#/c/'+k;return true;}return false;}};
+async function forgot(){const em=$('lem').value.trim();$('lerr').hidden=true;$('lok').hidden=true;
+ if(!em){$('lerr').textContent='Type your email above first.';$('lerr').hidden=false;return;}
+ try{await fetch(AUTH+'recover',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:em})});}catch(_){}
+ $('lok').textContent='If that email has an account, we sent a link to reset the password.';$('lok').hidden=false;}
+$('lform').addEventListener('submit',async e=>{e.preventDefault();const b=$('lgo2');b.disabled=true;$('lerr').hidden=true;$('lok').hidden=true;
+ const body=JSON.stringify({email:$('lem').value.trim(),password:$('lpw').value});
+ try{
+  if(mode==='up'){const r=await fetch(AUTH+'signup',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body});const j=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error(j.msg||j.error_description||'Could not create the account.');
+   if(j.access_token){setSess({at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000});$('ldlg').close();}
+   else{$('lok').textContent='Account created. Check your email for a confirmation link, then log in.';$('lok').hidden=false;mode='in';$('lh').textContent='Log in';$('lgo2').textContent='Log in';$('lswap').textContent='New here? Create an account';$('lforgot').hidden=false;}}
+  else{const r=await fetch(AUTH+'token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body});const j=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error(/confirm/i.test(j.msg||j.error_description||'')?'Please confirm your email first. Check your inbox for the link.':'Wrong email or password.');
+   setSess({at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000});$('ldlg').close();}}
+ catch(er){$('lerr').textContent=er.message;$('lerr').hidden=false;}b.disabled=false;});
+$('npx').addEventListener('click',()=>$('npdlg').close());
+$('npform').addEventListener('submit',async e=>{e.preventDefault();$('nperr').hidden=true;const t=await tok();
+ try{const r=await fetch(AUTH+'user',{method:'PUT',headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({password:$('npw').value})});if(!r.ok)throw 0;$('npdlg').close();$('npform').reset();}
+ catch(_){$('nperr').textContent='Could not save that password. Try a longer one.';$('nperr').hidden=false;}});
 $('lib').addEventListener('click',e=>{
  const t=e.target.closest('.thumb[data-i]'),d=e.target.closest('[data-del]');
  if(t){const v=(DATA.v[cur]||[])[+t.dataset.i];if(!v)return;const p=parse(v.u);if(p.k==='l'){window.open(v.u,'_blank','noopener');return;}
@@ -613,7 +694,12 @@ $('cform').addEventListener('submit',async e=>{e.preventDefault();const s=$('cst
  else{s.textContent='Something went wrong sending that. Please email us directly at '+CONTACT_EMAIL+'.';}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const hr=a.getAttribute('href');if(hr.length<2)return;e.preventDefault();if(location.hash!==hr)location.hash=hr;else route();});
 addEventListener('hashchange',route);route();
-if(SESS){owner=true;ownUI();tok().then(t=>{if(t&&cur)render();});}loadVideos();
+(async function init(){
+ const hp=new URLSearchParams(location.hash.replace(/^#/,''));
+ if(hp.get('access_token')){SESS={at:hp.get('access_token'),rt:hp.get('refresh_token'),exp:Date.now()+(+hp.get('expires_in')||3600)*1000};try{localStorage.setItem(TKEY,JSON.stringify(SESS));}catch(_){}
+  history.replaceState(null,'',location.pathname+location.search+'#library');if(hp.get('type')==='recovery'){setTimeout(()=>$('npdlg').showModal(),300);}}
+ if(SESS){await tok();applySess();}
+ ownUI();await Promise.all([loadGrants(),loadVideos()]);ready=true;ownUI();route();})();
 })();
 </script>
 
@@ -626,10 +712,11 @@ const L={'Defensive Details':['Man-to-man and help principles, broken down','Tea
 'Actions Vs Zone':['Attacks for 2-3, 3-2 and 1-3-1 zones','Where the gaps are and how to find them','Film breakdowns with coaching points'],
 'Beating Presses And Rotations':['Full-court press breaks and alignments','What to do against man and zone presses','Film of each break and how to practice it']};
 const D='Paid access: this content requires a payment plan. Contact us to get access and we will share pricing.';
-document.querySelectorAll('[data-lock]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.lock;document.getElementById('lt').textContent=n;document.getElementById('ld').textContent=D;
+document.querySelectorAll('[data-lock]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.lock;if(window.HN&&window.HN.open(n))return;document.getElementById('lmrow').hidden=!!(window.HN&&window.HN.me());document.getElementById('lt').textContent=n;document.getElementById('ld').textContent=D;
 document.getElementById('lf').innerHTML=(L[n]||[]).map(x=>'<li>'+x+'</li>').join('');d.showModal();d.scrollTop=0;}));
 ['lx','lx2'].forEach(i=>document.getElementById(i).addEventListener('click',()=>d.close()));
 d.addEventListener('click',e=>{if(e.target===d)d.close();});
+document.getElementById('lmember').addEventListener('click',e=>{e.preventDefault();d.close();window.HN&&window.HN.login();});
 document.getElementById('lgo').addEventListener('click',()=>{d.close();location.hash='#/contact?from='+encodeURIComponent(document.getElementById('lt').textContent);});})();
 </script>
 <script>
