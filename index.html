@@ -444,6 +444,7 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 .hv video.a{z-index:1}
 .hv::after{background:linear-gradient(to bottom,rgba(11,15,26,.45) 0,rgba(11,15,26,.15) 35%,rgba(11,15,26,.55) 70%,#0b0f1a 100%)}
 @media(max-width:640px){.hero{min-height:78vh;padding-bottom:64px}}
+.hv video.bars{transform:scale(var(--k,1))}
 </style>
 </head>
 <body>
@@ -885,7 +886,7 @@ var hv=document.querySelector('.hero>.hv');if(!hv)return;
 try{if((window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)||(navigator.connection&&navigator.connection.saveData))return;}catch(_){}
 var list=['VID-20261121-WA0001_1.mp4','VID-20261121-WA0001_2.mp4','VID-20261121-WA0001_3.mp4','VID_20261116_203433.mp4'];
 var vs=hv.querySelectorAll('video'),cur=0,idx=0,errs=0,shown=false;
-function load(v,i){v.muted=true;v.src=list[i];v.load();}
+function load(v,i){v.muted=true;v.classList.toggle('bars',i<3);v.src=list[i];v.load();}
 function play(v){try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(_){}}
 function show(v){hv.classList.add('on');for(var k=0;k<vs.length;k++)vs[k].classList.toggle('a',vs[k]===v);}
 function preload(){load(vs[1-cur],(idx+1)%list.length);}
@@ -901,8 +902,10 @@ for(var k=0;k<vs.length;k++)(function(v){
   v.addEventListener('ended',function(){if(v===vs[cur]){v.dataset.pre='';advance();}});
   v.addEventListener('error',function(){if(v!==vs[cur])return;errs++;if(errs>=list.length){hv.classList.remove('on');return;}v.dataset.pre='';advance();});
 })(vs[k]);
+function fit(){var r=hv.getBoundingClientRect(),W=r.width,H=r.height;if(!W||!H)return;hv.style.setProperty('--k',Math.max(W/480,H/276)/Math.max(W/480,H/368));}
+fit();window.addEventListener('resize',fit);
 load(vs[0],0);play(vs[0]);
-if('IntersectionObserver' in window){new IntersectionObserver(function(en){var on=en[0].isIntersecting;var v=vs[cur];if(!on)v.pause();else if(v.src&&!v.ended)play(v);},{threshold:0.05}).observe(document.querySelector('.hero'));}
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){var on=en[0].isIntersecting;fit();var v=vs[cur];if(!on)v.pause();else if(v.src&&!v.ended)play(v);},{threshold:0.05}).observe(document.querySelector('.hero'));}
 })();
 </script>
 </body><grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"></grammarly-desktop-integration><grammarly-mirror data-grammarly-shadow-root="true" style="visibility: visible !important; --rem: 16;" class="dnXmp"></grammarly-mirror><grammarly-anchored-card-view role="presentation" data-grammarly-ignore-keyboard-events="true" style="pointer-events: none; z-index: 2147483646; --rem: 16;" data-grammarly-shadow-root="true" class="dnXmp"></grammarly-anchored-card-view></html>
