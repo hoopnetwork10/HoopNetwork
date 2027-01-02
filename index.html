@@ -394,6 +394,10 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 .cterms{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.85rem;color:#c7cedd;line-height:1.45;cursor:pointer}.cterms input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#4f78f0}
 .cerr{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,120,120,.1);border:1px solid rgba(255,120,120,.4);color:#ffb4b4;font-size:.88rem}.cerr[hidden]{display:none}
 #paidbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;padding:12px 20px;border-radius:999px;background:#12305a;border:1px solid var(--sky);color:#fff;font:600 .92rem Inter,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+
+.lockcat.unl .lk::after{-webkit-filter:none;filter:none}
+.lockcat.unl .lk:before{background:linear-gradient(180deg,transparent 55%,rgba(8,11,20,.35))}
+.lockcat.unl .lk .lock,.lockcat.unl .lk .tag{display:none}
 </style>
 </head>
 <body>
@@ -642,7 +646,7 @@ async function refreshAll(){GR={};ownUI();await Promise.all([loadGrants(),loadVi
 function setSess(x){SESS=x;try{x?localStorage.setItem(TKEY,JSON.stringify(x)):localStorage.removeItem(TKEY);}catch(_){}applySess();refreshAll().then(()=>{if(x)window.dispatchEvent(new Event('hn:auth'));});}
 function ownUI(){const b=$('ownbar');b.innerHTML=owner?'<span>Owner mode · <a href="#/admin">Manage access</a> · <a href="#" id="ownout">Log out</a></span>':(me?'<span>'+esc(me)+' · <a href="#" id="ownout">Log out</a></span>':'<a href="#" id="ownlink">Log in</a>');
  const n=$('navlogin');if(n){n.textContent=me?'Log out':'Log in';n.dataset.out=me?'1':'';}
- document.querySelectorAll('[data-lock]').forEach(x=>{const k=LOCKKEY[x.dataset.lock],v=x.querySelector('.view');if(v)v.textContent=(k&&canSee(k))?'Open \u2192':'\uD83D\uDD12 Locked';});}
+ document.querySelectorAll('[data-lock]').forEach(x=>{const k=LOCKKEY[x.dataset.lock],v=x.querySelector('.view'),u=!!(k&&canSee(k));x.classList.toggle('unl',u);if(v)v.textContent=u?'Open \u2192':'\uD83D\uDD12 Locked';});}
 async function tok(){if(!SESS)return null;if(SESS.exp-Date.now()>60000)return SESS.at;
  try{const r=await fetch(AUTH+'token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:SESS.rt})});if(!r.ok)throw 0;const j=await r.json();SESS={at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000};try{localStorage.setItem(TKEY,JSON.stringify(SESS));}catch(_){}return SESS.at;}catch(_){setSess(null);return null;}}
 async function sb(method,path,body,prefer){const t=await tok();if(!t)throw new Error('Please log in again.');
