@@ -447,6 +447,8 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 .hv video.bars{transform:scale(var(--k,1))}
 @media(min-width:641px){.hero{min-height:min(484px,56.25vw,86vh)}.hero>.hv{left:50%;width:min(100%,860px,calc(86vh*16/9));height:auto;aspect-ratio:16/9;transform:translateX(-50%);overflow:hidden}.hv video{object-fit:contain}.hv video.bars{transform:scale(1.3333)}}
 @media(max-width:640px){.hero{min-height:0;justify-content:flex-start;padding:calc(56.25vw + 26px) 6vw 56px}.hero>.hv{left:0;top:0;width:100%;height:auto;aspect-ratio:16/9;transform:none;overflow:hidden}.hv video{object-fit:contain}.hv video.bars{transform:scale(1.3333)}.hv::after{background:linear-gradient(to bottom,rgba(11,15,26,0) 75%,#0b0f1a 100%)}}
+.cmo{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;color:#c7cedd;font-size:.9rem}.cmo select{background:#0b0f1a;color:#fff;border:1px solid #222c44;border-radius:10px;padding:9px 12px;font:inherit;font-size:.95rem;cursor:pointer}
+@media(min-width:641px){.hero{--vw:min(60vw,860px,calc(86vh*16/9));min-height:calc(var(--vw)*.5625 + 130px);padding-bottom:60px}.hero>.hv{width:var(--vw)}.hero>h1{position:absolute;left:0;top:0;width:100%;height:calc(var(--vw)*.5625);margin:0;padding:0 2vw;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-size:clamp(1.1rem,3vw,3rem);line-height:1.05}.hero>h1 span{flex:0 0 calc((100% - var(--vw))/2 - 3vw);text-align:center}}
 </style>
 </head>
 <body>
@@ -459,7 +461,7 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 
 <header class="hero" id="top">
   <div class="hv" aria-hidden="true"><video muted playsinline preload="auto" tabindex="-1"></video><video muted playsinline preload="none" tabindex="-1"></video></div>
-  <h1>Grow your basketball IQ.</h1>
+  <h1><span class="h1a">Grow your</span> <span class="h1b">basketball IQ.</span></h1>
   <a class="btn" href="#library">Explore the free video library</a>
 <a class="cue" href="#library" aria-label="See the video library">↓</a></header>
 
@@ -615,8 +617,9 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
   <p class="sl" id="ld"></p></div>
   <div class="lbody"><div class="sb2">What&rsquo;s inside</div><ul class="sf" id="lf"></ul>
   <div class="cart"><div class="sb2">Pick your sections &middot; $15 each &middot; any 3 for $40</div><div id="cartl"></div>
+  <div class="cmo"><label for="cmo">Months of access</label><select id="cmo"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6">6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option><option value="12">12 months</option></select></div>
   <div class="ctot"><span id="cdeal">30 days of access</span><b id="ctot">$15</b></div>
-  <label class="cterms"><input type="checkbox" id="cterms"><span>I understand access lasts 30 days from purchase and all sales are final (no refunds).</span></label>
+  <label class="cterms"><input type="checkbox" id="cterms"><span>I understand access lasts for the months I choose (30 days each) from purchase, and all sales are final (no refunds).</span></label>
   <div class="cerr" id="cerr" hidden></div></div>
   <p class="mlog" id="lmrow">Already paid? <a href="#" id="lmember">Log in</a> &middot; Questions? <a href="#/contact" id="lcontact">Contact us</a></p>
   <div class="lrow"><button type="button" class="x2" id="lx2">Maybe later</button><button type="button" class="go sgo" id="lgo"><span id="lgot">Buy access &middot; $15</span> <span>&rarr;</span></button></div></div>
@@ -778,8 +781,8 @@ function openLogin(m,keep){if(!keep)$('lform').reset();$('lerr').hidden=true;$('
 $('lpw').addEventListener('input',chk);
 $('lshow').addEventListener('click',()=>{const p=$('lpw'),s=p.type==='password';p.type=s?'text':'password';$('lshow').textContent=s?'Hide':'Show';});
 $('npw').addEventListener('input',()=>reqUI($('npw'),$('npreq')));
-async function buy(cats){const t=await tok();if(!t)throw new Error('Please log in again.');
- const r=await fetch(SB_URL.replace('/rest/v1/','/functions/v1/')+'create-checkout',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({categories:cats,terms:true})});
+async function buy(cats,months){const t=await tok();if(!t)throw new Error('Please log in again.');
+ const r=await fetch(SB_URL.replace('/rest/v1/','/functions/v1/')+'create-checkout',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({categories:cats,terms:true,months:months||1})});
  let j={};try{j=await r.json();}catch(_){}if(!r.ok||!j.url)throw new Error(j.error||'Could not open checkout.');return j.url;}
 window.HN={cats:PCATS,grants:()=>GR,key:n=>LOCKKEY[n],buy,me:()=>me,login:note=>{openLogin('in');if(note){const e=$('lok');e.textContent=note;e.hidden=false;}},open:n=>{const k=LOCKKEY[n];if(k&&canSee(k)){location.hash='#/c/'+k;return true;}return false;}};
 async function forgot(){const em=$('lem').value.trim();$('lerr').hidden=true;$('lok').hidden=true;
@@ -850,12 +853,13 @@ const L={'Defensive Details':['Man-to-man and help principles, broken down','Tea
 const D='Paid access: unlock this section for 30 days. Pick one or more sections below.';
 const $=id=>document.getElementById(id);
 const price=n=>40*Math.floor(n/3)+15*(n%3);
-let sel={};
+let sel={},mo=1;
 function picked(){return Object.keys(sel).filter(k=>sel[k]);}
-function upd(){const n=picked().length,p=price(n);
+function upd(){const n=picked().length,p=price(n)*mo;
  $('ctot').textContent='$'+p;
  $('lgot').textContent=n?'Buy access \u00b7 $'+p:'Pick a section';
  $('cdeal').textContent=n===0?'Pick at least one section':n===1?'1 section \u00b7 30 days \u00b7 add 2 more for $40 total':n===2?'2 sections \u00b7 30 days \u00b7 add 1 more for $40 total':n+' sections \u00b7 30 days'+(n>=3?' \u00b7 bundle price applied':'');
+ if(n&&mo>1)$('cdeal').textContent=n+(n===1?' section':' sections')+' \u00b7 '+mo+' months \u00b7 $'+price(n)+' a month'+(n>=3?' \u00b7 bundle price applied':'');
  document.querySelectorAll('#cartl .crow').forEach(r=>r.classList.toggle('on',!!sel[r.dataset.k]));}
 function draw(){const H=window.HN,C=H.cats,G=H.grants();
  $('cartl').innerHTML=Object.keys(C).map(k=>{const g=G[k],act=g&&new Date(g)>new Date();
@@ -863,7 +867,7 @@ function draw(){const H=window.HN,C=H.cats,G=H.grants();
  document.querySelectorAll('#cartl input').forEach(i=>i.addEventListener('change',()=>{sel[i.closest('.crow').dataset.k]=i.checked;$('cerr').hidden=true;upd();}));upd();}
 function openLock(n,pre){const H=window.HN;$('lmrow').hidden=!!H.me();$('lt').textContent=n;$('ld').textContent=D;
  $('lf').innerHTML=(L[n]||[]).map(x=>'<li>'+x+'</li>').join('');
- sel={};(pre||[H.key(n)]).forEach(k=>{if(k)sel[k]=true;});$('cterms').checked=false;$('cerr').hidden=true;draw();d.showModal();d.scrollTop=0;}
+ sel={};(pre||[H.key(n)]).forEach(k=>{if(k)sel[k]=true;});$('cterms').checked=false;mo=1;$('cmo').value='1';$('cerr').hidden=true;draw();d.showModal();d.scrollTop=0;}
 document.querySelectorAll('[data-lock]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.lock;if(window.HN&&window.HN.open(n))return;openLock(n);}));
 ['lx','lx2'].forEach(i=>$(i).addEventListener('click',()=>d.close()));
 d.addEventListener('click',e=>{if(e.target===d)d.close();});
@@ -871,12 +875,13 @@ $('lmember').addEventListener('click',e=>{e.preventDefault();stash();d.close();w
 $('lcontact').addEventListener('click',()=>d.close());
 function stash(){try{sessionStorage.setItem('hn_pend',JSON.stringify({n:$('lt').textContent,c:picked()}));}catch(_){}}
 function showErr(m){$('cerr').textContent=m;$('cerr').hidden=false;}
+$('cmo').addEventListener('change',()=>{mo=Math.min(12,Math.max(1,+$('cmo').value||1));upd();});
 $('lgo').addEventListener('click',async()=>{const H=window.HN,c=picked();
  if(!c.length)return showErr('Pick at least one section.');
- if(!$('cterms').checked)return showErr('Please check the box to accept the 30-day access and no-refund terms.');
+ if(!$('cterms').checked)return showErr('Please check the box to accept the access and no-refund terms.');
  if(!H.me()){stash();d.close();H.login('Log in or create an account to buy. We will bring you right back.');return;}
  const b=$('lgo');b.disabled=true;$('lgot').textContent='Opening checkout...';
- try{const u=await H.buy(c);if(!u)throw new Error('no url');location.href=u;}
+ try{const u=await H.buy(c,mo);if(!u)throw new Error('no url');location.href=u;}
  catch(e){b.disabled=false;upd();showErr(e&&e.message&&e.message!=='no url'?e.message:'Could not open checkout. Please try again.');}});
 window.addEventListener('hn:auth',()=>{let p=null;try{p=JSON.parse(sessionStorage.getItem('hn_pend')||'null');sessionStorage.removeItem('hn_pend');}catch(_){}
  if(p&&p.n)setTimeout(()=>openLock(p.n,p.c&&p.c.length?p.c:null),400);});
