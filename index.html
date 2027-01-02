@@ -546,14 +546,14 @@ dialog.psheet{width:min(720px,94vw)}.pbody{position:relative;z-index:1;padding:8
 <h3 id="lh">Welcome back</h3><p id="lp">Log in to watch the paid videos you have access to.</p>
 <label for="lem">Email</label><input id="lem" type="email" required autocomplete="username" placeholder="you@example.com">
 <label for="lpw">Password</label><div class="pw"><input id="lpw" type="password" required autocomplete="current-password" placeholder="Your password"><button type="button" id="lshow">Show</button></div>
-<ul class="req" id="lreq" hidden><li><i>&#10003;</i>At least 6 characters</li><li><i>&#10003;</i>One uppercase letter</li><li><i>&#10003;</i>One symbol (like ! @ # $ %)</li></ul>
+<ul class="req" id="lreq" hidden><li><i>&#10003;</i>At least 6 characters</li><li><i>&#10003;</i>One lowercase letter</li><li><i>&#10003;</i>One uppercase letter</li><li><i>&#10003;</i>One number</li><li><i>&#10003;</i>One symbol (like ! @ # $ %)</li></ul>
 <div class="ok" id="lerr" hidden style="background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.4);color:#ffb4b4"></div>
 <div class="ok" id="lok" hidden></div>
 <p class="mlog"><a href="#" id="lforgot">Forgot password?</a></p>
 <div class="row"><button type="button" class="x" id="lcx">Cancel</button><button type="submit" class="go" id="lgo2">Log in</button></div></form></dialog>
 <dialog id="npdlg"><form class="dlg lg" id="npform"><h3>Set a new password</h3><p>Choose a new password for your account.</p>
 <label for="npw">New password</label><input id="npw" type="password" required autocomplete="new-password">
-<ul class="req" id="npreq"><li><i>&#10003;</i>At least 6 characters</li><li><i>&#10003;</i>One uppercase letter</li><li><i>&#10003;</i>One symbol (like ! @ # $ %)</li></ul>
+<ul class="req" id="npreq"><li><i>&#10003;</i>At least 6 characters</li><li><i>&#10003;</i>One lowercase letter</li><li><i>&#10003;</i>One uppercase letter</li><li><i>&#10003;</i>One number</li><li><i>&#10003;</i>One symbol (like ! @ # $ %)</li></ul>
 <div class="ok" id="nperr" hidden style="background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.4);color:#ffb4b4"></div>
 <div class="row"><button type="button" class="x" id="npx">Cancel</button><button type="submit" class="go">Save password</button></div></form></dialog>
 <dialog id="adlg"><grammarly-extension data-grammarly-shadow-root="true" style="visibility: visible !important; position: absolute; top: -1px; left: -1px; pointer-events: none; margin: 0px; border: 0px; --rem: 16;" class="dnXmp"></grammarly-extension><grammarly-extension data-grammarly-shadow-root="true" style="visibility: visible !important; position: absolute; top: -1px; left: -1px; pointer-events: none; margin: 0px; border: 0px; --rem: 16;" class="dnXmp"></grammarly-extension><form class="dlg" id="aform"><h3>Add a video</h3><p>Paste a YouTube or Vimeo link, or a direct .mp4 link.</p>
@@ -683,7 +683,7 @@ document.addEventListener('click',e=>{if(e.target.id==='privlink'){e.preventDefa
  if(e.target.id==='lforgot'){e.preventDefault();forgot();}
  if(e.target.id==='ownout'){e.preventDefault();setSess(null);}});
 $('lcx').addEventListener('click',()=>$('ldlg').close());$('px').addEventListener('click',()=>$('pdlg').close());$('pdlg').addEventListener('click',e=>{if(e.target===$('pdlg'))$('pdlg').close();});
-const pwChecks=p=>[p.length>=6,/[A-Z]/.test(p),/[^A-Za-z0-9\s]/.test(p)];
+const pwChecks=p=>[p.length>=6,/[a-z]/.test(p),/[A-Z]/.test(p),/[0-9]/.test(p),/[^A-Za-z0-9\s]/.test(p)];
 function reqUI(inp,ul){const c=pwChecks(inp.value);[].forEach.call(ul.children,(li,i)=>{li.className=c[i]?'ok2':'';});return c.every(Boolean);}
 function chk(){return reqUI($('lpw'),$('lreq'));}
 function setMode(m){mode=m;document.querySelectorAll('#lform .seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
